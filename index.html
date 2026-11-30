@@ -155,12 +155,32 @@
     background: #303030;
     padding: 35px;
     width: 100%;
-    max-width: 500px;
+    max-width: 560px;
     border: 1px solid #555;
   }
 
   .popup h2 {
     font-weight: 400;
+    margin-top: 0;
+  }
+
+  .popup p {
+    line-height: 1.5;
+    color: #e6e2d8;
+    margin: 0;
+  }
+
+  .video-container {
+    margin-bottom: 24px;
+  }
+
+  .video-container iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
   }
 
   .close {
@@ -169,6 +189,11 @@
     border: 1px solid #777;
     padding: 10px 20px;
     cursor: pointer;
+  }
+
+  .close:hover {
+    background: #3d3d3d;
+    border-color: #aaa;
   }
 
   /* Floating Contribute Button */
@@ -221,6 +246,10 @@
       font-size: 9px;
     }
 
+    .popup {
+      padding: 24px 20px;
+    }
+
     .contribute-btn {
       bottom: 16px;
       right: 16px;
@@ -237,7 +266,7 @@
 
   <nav class="tabs" aria-label="Site sections">
     <a href="about.html" class="tab-btn">about</a>
-    <a href="project.html" class="tab-btn">project</a>
+    <a href="index.html" class="tab-btn active" aria-current="page">project</a>
     <a href="posts.html" class="tab-btn">posts</a>
     <a href="share.html" class="tab-btn">share</a>
   </nav>
@@ -262,21 +291,37 @@
 
 <a href="addme.html" class="contribute-btn">contribute to the project</a>
 
-<div class="overlay" id="overlay">
+<div class="overlay" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="popup">
+    <h2 id="introTitle">what is this</h2>
+    <div class="video-container">
+      <p>Replace this text with a short explanation of your October 2026 calendar project. Click any day on the grid to view that day's video.</p>
+    </div>
+    <button class="close" type="button" onclick="closeIntroPopup()">CLOSE</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="selectedDate">
   <div class="popup">
     <h2 id="selectedDate"></h2>
-    <p>video of the day goes here</p>
-    <button class="close" onclick="closePopup()">CLOSE</button>
+    <div class="video-container" id="videoContainer">
+      <p>Loading video...</p>
+    </div>
+    <button class="close" type="button" onclick="closePopup()">CLOSE</button>
   </div>
 </div>
 
 <script>
 
   const calendar = document.getElementById("calendar");
+  const introOverlay = document.getElementById("introOverlay");
+  const dayOverlay = document.getElementById("overlay");
+  const videoContainer = document.getElementById("videoContainer");
 
   // set oct 1 as thursday
   const firstDay = 4;
   const daysInMonth = 31;
+  let activeRequestId = 0;
 
   // alignment check
   for (let i = 0; i < firstDay; i++) {
@@ -288,6 +333,7 @@
   for (let day = 1; day <= daysInMonth; day++) {
 
     const cell = document.createElement("button");
+    cell.type = "button";
     cell.className = "day";
 
     const number = document.createElement("span");
@@ -305,22 +351,63 @@
     calendar.appendChild(cell);
   }
 
-  function openPopup(day) {
+  function openIntroPopup() {
+    introOverlay.classList.add("active");
+  }
+
+  function closeIntroPopup() {
+    introOverlay.classList.remove("active");
+  }
+
+  async function openPopup(day) {
+    const requestId = ++activeRequestId;
+    const paddedDay = String(day).padStart(2, "0");
+    const videoFile = `videos/day-${paddedDay}`;
 
     document.getElementById("selectedDate").textContent =
       `October ${day}, 2026`;
+    videoContainer.innerHTML = "<p>Loading video...</p>";
+    dayOverlay.classList.add("active");
 
-    document.getElementById("overlay").classList.add("active");
+    try {
+      const response = await fetch(videoFile, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const embedHtml = (await response.text()).trim();
+      if (requestId !== activeRequestId) {
+        return;
+      }
+
+      if (embedHtml) {
+        videoContainer.innerHTML = embedHtml;
+      } else {
+        videoContainer.innerHTML = "<p>No video added for this day yet.</p>";
+      }
+    } catch (error) {
+      if (requestId !== activeRequestId) {
+        return;
+      }
+      videoContainer.innerHTML = "<p>No video added for this day yet.</p>";
+    }
   }
 
   function closePopup() {
-
-    document.getElementById("overlay").classList.remove("active");
+    activeRequestId++;
+    dayOverlay.classList.remove("active");
+    videoContainer.innerHTML = "";
   }
 
-  document.getElementById("overlay").addEventListener("click", (event) => {
+  introOverlay.addEventListener("click", (event) => {
+    if (event.target === introOverlay) {
+      closeIntroPopup();
+    }
+  });
 
-    if (event.target.id === "overlay") {
+  dayOverlay.addEventListener("click", (event) => {
+
+    if (event.target === dayOverlay) {
       closePopup();
     }
 
@@ -329,9 +416,17 @@
   document.addEventListener("keydown", (event) => {
 
     if (event.key === "Escape") {
-      closePopup();
+      if (dayOverlay.classList.contains("active")) {
+        closePopup();
+      } else if (introOverlay.classList.contains("active")) {
+        closeIntroPopup();
+      }
     }
 
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    openIntroPopup();
   });
 
 </script>
