@@ -210,7 +210,7 @@
     text-decoration: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     transition: background-color 0.2s, border-color 0.2s;
-    z-index: 5; /* Sits above calendar cells, but beneath the modal overlay (z-index: 10) */
+    z-index: 5;
   }
 
   .contribute-btn:hover {
@@ -293,9 +293,11 @@
 
 <div class="overlay" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="popup">
-    <h2 id="introTitle">what is this</h2>
+    <h2 id="introTitle">What is this?</h2>
     <div class="video-container">
-      <p>Replace this text with a short explanation of your October 2026 calendar project. Click any day on the grid to view that day's video.</p>
+     <p>As part of my fall 2026 Art for Social Change course, students were assigned a project entitled "Belief in Action," during which they had to perform some action that aligned their actions with their principles.</p>
+     <p>This page is a piece that documents that experience and reflects upon it. As part of the project, if my efforts have moved or inspired you to do something similar in your own life, please share it using the "posts" button at the top of the page, or the "contribute to the project" button on the bottom right.</p>
+     <p>I hope you enjoy browsing the page. To learn more about this project, click the about button.</p>
     </div>
     <button class="close" type="button" onclick="closeIntroPopup()">CLOSE</button>
   </div>
