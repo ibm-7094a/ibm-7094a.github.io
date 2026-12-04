@@ -383,13 +383,13 @@
       if (embedHtml) {
         videoContainer.innerHTML = embedHtml;
       } else {
-        videoContainer.innerHTML = "<p>No video added for this day yet.</p>";
+        videoContainer.innerHTML = "<p> added for this day yet.</p>";
       }
     } catch (error) {
       if (requestId !== activeRequestId) {
         return;
       }
-      videoContainer.innerHTML = "<p>No video added for this day yet.</p>";
+      /*videoContainer.innerHTML = "<p>dded for this day yet.</p>";*/
     }
   }
 
