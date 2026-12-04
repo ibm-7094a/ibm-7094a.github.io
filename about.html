@@ -88,7 +88,7 @@
   .content-card h2 {
     font-size: 20px;
     font-weight: 400;
-    margin: 0 0 14px;
+    margin: 0 0 18px;
     letter-spacing: 1.5px;
     text-transform: lowercase;
     color: #f3f0e9;
@@ -103,6 +103,55 @@
 
   .content-card p:last-child {
     margin-bottom: 0;
+  }
+
+  .content-card a {
+    color: #f3f0e9;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #888;
+    transition: text-decoration-color 0.2s, color 0.2s;
+  }
+
+  .content-card a:hover {
+    color: #ffffff;
+    text-decoration-color: #f3f0e9;
+  }
+
+  .intro-note {
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    background: #282828;
+    border-left: 2px solid #888;
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Auto-sized image container */
+  .about-image {
+    margin: 26px 0;
+    padding: 12px;
+    background: #282828;
+    border: 1px solid #484848;
+    text-align: center;
+  }
+
+  .about-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 480px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .about-image figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 0.5px;
   }
 
   /* Floating Contribute Button */
@@ -145,6 +194,10 @@
       padding: 20px;
     }
 
+    .about-image img {
+      max-height: 320px;
+    }
+
     .contribute-btn {
       bottom: 16px;
       right: 16px;
@@ -172,8 +225,60 @@
   </header>
 
   <section class="content-card">
+    <div class="intro-note">
+      If you feel moved or inspired to do something similar in your own life, please contribute to the project using the button on the lower right.
+    </div>
+
     <h2>About the Project</h2>
-    <p>write something meaningful i guess </p>
+
+    <p>
+      I’ve found that my generation (Z) is more digitally connected than any of them before us. That said, we are also in a <a href="https://www.latimes.com/lifestyle/story/2026-03-25/gen-z-loneliness-social-media-tips" target="_blank" rel="noopener noreferrer">loneliness epidemic</a>. On college campuses, where connection and experience are an expected part of students’ lives, we spend hours absorbed in our devices, physically around others but mentally somewhere not here.
+    </p>
+
+    <p>
+      Personally, I spend too much time on my phone. I’ve heard complaints my entire growing-up life about ‘that damn phone’ and how it is to blame for all of the struggles of younger folks. Here on campus, there’s some street art right outside the Freedom of Expression tunnel closer to Wey Hall that reads: “Isolated? Get off your phone.”
+    </p>
+
+    <figure class="about-image">
+      <img src="images/about.jpg" alt="Street art outside the Freedom of Expression tunnel near Wey Hall reading: Isolated? Get off your phone.">
+      <figcaption>Street art outside the Freedom of Expression tunnel near Wey Hall</figcaption>
+    </figure>
+
+    <p>
+      For my fall 2026 Art for Social Change course, I participated in a class project entitled <em>Belief in Action</em>. The assignment challenged the class to participate in some activity they believed in, something that would align their actions with their principles.
+    </p>
+
+    <p>
+      When I was tasked with coming up with a project to do for each day of the month of October, I thought of the above, and it had me thinking: “How many human connections are we missing out on just because we’re stuck to our screens and distracted from those around us?”
+    </p>
+
+    <p>
+      Over the month, I made it a goal to approach one stranger a day (who was on their phone) and try to initiate natural conversation in hopes of exploring that connection people miss out on so much.
+    </p>
+
+    <p>
+      For the first half of the month, if people asked or seemed apprehensive, I explained the project to them. I was trying not to criticize or make people uncomfortable, but I did my best to ‘invite’ people off of their phone screens and into conversation. I tried once to see what someone was doing on their phone, and it was met with enough discomfort to convince me that the behavior would not contribute to the project at all. Following that, most of my experiences working on the project, meeting new people were overwhelmingly positive. Most people were very receptive. Trying to connect with these people required a bit of vulnerability and I felt that doing this project I had to be ready to be met with rejection.
+    </p>
+
+    <p>
+      Approaching people outside of my normal social circle helped me to become more intentional about how I interact with those around me. I reconsidered my relationship with my phone and felt quite surprised. Even though I knew a fair bit about phones and the isolation epidemic that plagues my generation, I was so shocked to see how receptive most were to have that connection.
+    </p>
+
+    <p>
+      Thirty-one days of conversation isn’t going to solve social isolation. Connection doesn’t require all that much. You probably should get off of ‘that damn phone,’ but I don’t think phones are inherently bad. Phones just occupy a space that a lot of people wished were filled by real ‘human’ experiences. It might take a little willingness to be uncomfortable, or embrace that awkwardness, but we’re all people, and connection is evolutionarily something the majority of us crave.
+    </p>
+
+    <p>
+      <em>Belief in Action</em> was much more than just ‘aligning’ myself with my beliefs. It was about recognizing a problem and the role it played in my life, and trying—just trying to be a little better. Rather than waiting for someone else to make that first move and try to approach me, be the person who approaches others. Be a light of connection for your peers stuck to their screens. Be present.
+    </p>
+
+    <p>
+      This website is a record of my efforts over the month of October. If any of it inspired you even a little bit, please share your thoughts, your experiences, a picture if you took one. You can share the experience with me and others by pressing the “Posts” button at the top of this page, or clicking on the “contribute to the project” button on the bottom right. Put your phone away a while. Talk to a stranger.
+    </p>
+
+    <p>
+      Thank you for visiting this site.
+    </p>
   </section>
 
 </div>
