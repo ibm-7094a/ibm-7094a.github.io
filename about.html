@@ -83,6 +83,7 @@
     border: 1px solid #484848;
     padding: 32px;
     margin-bottom: 20px;
+    overflow: hidden; /* Ensures floated elements stay contained inside the card */
   }
 
   .content-card h2 {
@@ -90,7 +91,6 @@
     font-weight: 400;
     margin: 0 0 18px;
     letter-spacing: 1.5px;
-    text-transform: lowercase;
     color: #f3f0e9;
   }
 
@@ -128,9 +128,11 @@
     line-height: 1.6;
   }
 
-  /* Auto-sized image container */
+  /* Right-floated image container with text wrapping */
   .about-image {
-    margin: 26px 0;
+    float: right;
+    max-width: 340px;
+    margin: 4px 0 18px 26px;
     padding: 12px;
     background: #282828;
     border: 1px solid #484848;
@@ -140,7 +142,7 @@
   .about-image img {
     display: block;
     max-width: 100%;
-    max-height: 480px;
+    max-height: 400px;
     width: auto;
     height: auto;
     margin: 0 auto;
@@ -152,6 +154,7 @@
     font-size: 12px;
     color: #aaa;
     letter-spacing: 0.5px;
+    line-height: 1.4;
   }
 
   /* Floating Contribute Button */
@@ -194,6 +197,13 @@
       padding: 20px;
     }
 
+    /* Stack image cleanly on narrow mobile screens */
+    .about-image {
+      float: none;
+      max-width: 100%;
+      margin: 20px 0;
+    }
+
     .about-image img {
       max-height: 320px;
     }
@@ -225,7 +235,7 @@
   </header>
 
   <section class="content-card">
-      <p>If you feel moved or inspired to do something similar in your own life, please contribute to the project using the button on the lower right.<p/>
+      <p>If you feel moved or inspired to do something similar in your own life, please contribute to the project using the button on the lower right.</p>
 
     <h2>About the Project</h2>
 
@@ -233,14 +243,14 @@
       I’ve found that my generation (Z) is more digitally connected than any of them before us. That said, we are also in a <a href="https://www.latimes.com/lifestyle/story/2026-03-25/gen-z-loneliness-social-media-tips" target="_blank" rel="noopener noreferrer">loneliness epidemic</a>. On college campuses, where connection and experience are an expected part of students’ lives, we spend hours absorbed in our devices, physically around others but mentally somewhere not here.
     </p>
 
-    <p>
-      Personally, I spend too much time on my phone. I’ve heard complaints my entire growing-up life about ‘that damn phone’ and how it is to blame for all of the struggles of younger folks. Here on campus, there’s some street art right outside the Freedom of Expression tunnel closer to Wey Hall that reads: “Isolated? Get off your phone.”
-    </p>
-
     <figure class="about-image">
       <img src="images/about.jpg" alt="Street art outside the Freedom of Expression tunnel near Wey Hall reading: Isolated? Get off your phone.">
       <figcaption>Street art outside the Freedom of Expression tunnel near Wey Hall</figcaption>
     </figure>
+
+    <p>
+      Personally, I spend too much time on my phone. I’ve heard complaints my entire growing-up life about ‘that damn phone’ and how it is to blame for all of the struggles of younger folks. Here on campus, there’s some street art right outside the Freedom of Expression tunnel closer to Wey Hall that reads: “Isolated? Get off your phone.”
+    </p>
 
     <p>
       For my fall 2026 Art for Social Change course, I participated in a class project entitled <em>Belief in Action</em>. The assignment challenged the class to participate in some activity they believed in, something that would align their actions with their principles.
